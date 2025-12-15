@@ -32,6 +32,65 @@ Asegúrate de tener instalados y configurados los siguientes componentes:
 
 Esta carpeta contiene una API simple desarrollada con Spring Boot. El objetivo es mostrar cómo se utiliza un `Dockerfile` multilínea para encapsular una aplicación que requiere un entorno de ejecución (`JRE/JDK`) y un comando de inicio específico (`java -jar`).
 
+### 1.1 Estructura de la Carpeta
+
+```
+java-app/
+├── build/
+│   ├── classes/  
+│   ├── generated/
+│   └── libs/    
+│       └── java-app-1.0-SNAPSHOT.jar 
+├── src/
+└── Dockerfile 
+```
+
+### 1.2 Pasos para la Dockerización
+
+Sigue estos pasos desde la carpeta `java-app` .
+
+#### A. Compilar la Aplicación
+
+Para compilar la aplicación abre el proyecto en intellijei y ejecuta el comando de build bootJar o si estás desde la terminal:
+
+```
+./gradlew build bootJar
+```
+
+Esto genera la carpeta build con el .jar para ser ejecutado
+
+
+#### B. Compilar la imagen de docker
+
+Para compilar la image de docker tenemos que ejecutar el siguiente comando en la carpeta  java-app.
+
+```
+docker build -t java-app .
+```
+
+Esto construirá nuestra imagen de docker para ser ejecutado en un container. Para verificar que si se haya construido la imagen:
+
+```
+docker images
+```
+
+Esto listará las imagenes de docker que tienes construida.
+
+
+#### C. Ejecutar la imagen de docker como contenedor
+
+Para ejecutar la image de docker como contenedor tenemos que ejecutar el siguiente comando luego de haber construido la imagen en el paso anterior. Lancemos el siguiente comando.
+
+```
+docker run -d -p 8080:8080 --name java-app -t java-app 
+```
+
+#### C. Verificación
+
+Accede al sitio web en tu navegador:
+```
+http://localhost:8080/hello
+```
 
 ## 2. Proyecto HTML Estático: `html-static`
 
